@@ -105,8 +105,8 @@ spec:
             - {name: SIMULATION_DISTANCE, value: "8"}
             - {name: SPAWN_PROTECTION, value: "0"}
             - {name: ALLOW_FLIGHT, value: "TRUE"}       # drones/elytra shouldn't trip the anti-fly kick
-            - {name: ENABLE_WHITELIST, value: "TRUE"}
-            - {name: ENFORCE_WHITELIST, value: "TRUE"}
+            - {name: ENABLE_WHITELIST, value: "FALSE"}   # open until we have usernames
+            - {name: ENFORCE_WHITELIST, value: "FALSE"}
             - {name: STOP_DURATION, value: "90"}
           ports:
             # Java Edition is TCP. hostPort puts it on the node's public IP at
