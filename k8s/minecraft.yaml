@@ -99,12 +99,16 @@ spec:
             # server.properties
             - {name: MOTD, value: "Kodloki SMP"}
             # Amplified world on seed 12906402 ("Picturesque Cherry Grove and
-            # Snowy Mountain Scenery", Beebom's Java 1.21 list). Earlier worlds
-            # are kept untouched: /data/world (normal) and /data/world-amplified
-            # (random seed -6859672253370344261). Set LEVEL to switch back.
-            - {name: LEVEL, value: "world-amp-12906402"}
+            # Snowy Mountain Scenery", Beebom's Java 1.21 list). The image reads
+            # SEED (not LEVEL_SEED), and only when a new world is generated.
+            # Earlier worlds are kept untouched; set LEVEL to switch back:
+            #   world               normal, first test world
+            #   world-amplified     amplified, random seed -6859672253370344261
+            #   world-amp-12906402  amplified, random seed -9128939750771505893
+            #                       (misnamed: LEVEL_SEED was ignored)
+            - {name: LEVEL, value: "world-seed-12906402"}
             - {name: LEVEL_TYPE, value: "minecraft:amplified"}
-            - {name: LEVEL_SEED, value: "12906402"}
+            - {name: SEED, value: "12906402"}
             - {name: MAX_PLAYERS, value: "10"}
             - {name: DIFFICULTY, value: "normal"}
             - {name: MODE, value: "survival"}
