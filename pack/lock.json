@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minecraft": "1.21.1",
   "neoforge": "21.1.268",
   "mods": {
@@ -165,6 +165,15 @@
       "distributable": true,
       "dependency": false
     },
+    "835847": {
+      "name": "Controlify (Controller support)",
+      "slug": "controlify",
+      "fileID": 8406701,
+      "fileName": "controlify-3.0.1+lts+1.21.1-neoforge.jar",
+      "display": "3.0.1+lts for neoforge 1.21.1",
+      "distributable": true,
+      "dependency": false
+    },
     "1689768": {
       "name": "MezzConfig",
       "slug": "mezzconfig",
@@ -198,6 +207,15 @@
       "fileID": 10032224,
       "fileName": "balm-neoforge-1.21.1-21.0.68.jar",
       "display": "balm-neoforge-1.21.1-21.0.68.jar",
+      "distributable": true,
+      "dependency": true
+    },
+    "667299": {
+      "name": "YetAnotherConfigLib",
+      "slug": "yacl",
+      "fileID": 7437845,
+      "fileName": "yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar",
+      "display": "3.8.2 for neoforge 1.21.1",
       "distributable": true,
       "dependency": true
     }

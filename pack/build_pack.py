@@ -14,6 +14,7 @@ Bump VERSION whenever the mod list or pinned files change, so players can tell
 which pack they have.
 """
 import base64
+import hashlib
 import json
 import os
 import pathlib
@@ -22,7 +23,7 @@ import sys
 import urllib.request
 import zipfile
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 NAME = "Kodloki SMP"
 MC = "1.21.1"
 NEOFORGE_LOADER_TYPE = 6  # CurseForge modLoaderType for NeoForge
@@ -47,11 +48,13 @@ MODS = {
     316582: "Corpse",
     328085: "Create",
     508933: "Distant Horizons",          # client only for now (server-side LOD gen is heavy)
+    835847: "Controlify",                # client only: controller support
 }
 
 # Not installed on the server: client-only mods, and FPVCraft (no API
 # downloads; its jar is copied by hand into /data/extra-mods).
-SERVER_SKIP = {394468, 455508, 60089, 495267, 679177, 508933, 1696193}
+SERVER_SKIP = {394468, 455508, 60089, 495267, 679177, 508933, 1696193,
+               835847, 667299}  # Controlify + its YACL library
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LOCK = ROOT / "pack" / "lock.json"
@@ -135,10 +138,12 @@ def build(lock):
         f"  curseforge-files: \"{server_files}\"\n"
         f"  index.html: |\n{indented_html}\n"
         f"binaryData:\n  kodloki-smp.zip: {zb64}\n")
-    # Bump the pod annotation so ArgoCD restarts the server on a new pack.
+    # Restart the server only when what it runs changes (NeoForge or its mod
+    # files), not for client-only pack changes: the pod annotation is a hash.
+    digest = hashlib.sha256(f"{lock['neoforge']}|{server_files}".encode()).hexdigest()[:12]
     dep = ROOT / "k8s" / "minecraft.yaml"
-    dep.write_text(re.sub(r'kodloki.io/pack-version: "[^"]*"',
-                          f'kodloki.io/pack-version: "{lock["version"]}"', dep.read_text()))
+    dep.write_text(re.sub(r'kodloki.io/(pack-version|server-mods): "[^"]*"',
+                          f'kodloki.io/server-mods: "{digest}"', dep.read_text()))
     print(f"built {zpath.name}: {len(lock['mods'])} mods, NeoForge {lock['neoforge']}")
     manual = [m["name"] for m in lock["mods"].values() if not m["distributable"]]
     if manual:

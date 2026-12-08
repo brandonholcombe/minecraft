@@ -5,7 +5,7 @@ metadata:
   name: minecraft-pack
   namespace: minecraft
   labels:
-    pack-version: "1.0.0"
+    pack-version: "1.1.0"
 data:
   neoforge-version: "21.1.268"
   curseforge-files: "360438:8330365,429235:7524151,790626:9861439,361579:6225208,238222:9882346,324717:10124526,263420:9067173,317780:9067277,248787:7854442,245755:10031522,316582:9289316,328085:7963363,1689768:9527937,351264:9641139,531761:10032224"
@@ -48,7 +48,7 @@ data:
     <body>
     <main>
       <h1>Kodloki SMP</h1>
-      <p class="sub">Modded Minecraft: Java Edition 1.21.1 on PC or Mac. Modpack version 1.0.0.</p>
+      <p class="sub">Modded Minecraft: Java Edition 1.21.1 on PC or Mac. Modpack version 1.1.0.</p>
 
       <div class="address">
         <span>Server address</span>
@@ -64,7 +64,7 @@ data:
         </li>
         <li>
           <h2>Download the modpack</h2>
-          <p><a class="btn primary" href="/kodloki-smp.zip" download="kodloki-smp-1.0.0.zip">Download Kodloki SMP 1.0.0</a></p>
+          <p><a class="btn primary" href="/kodloki-smp.zip" download="kodloki-smp-1.1.0.zip">Download Kodloki SMP 1.1.0</a></p>
           <p class="muted">A small file that tells CurseForge which mods to install. Don't unzip it.</p>
         </li>
         <li>
@@ -103,6 +103,7 @@ data:
               <li>Corpse</li>
               <li>Create</li>
               <li>Distant Horizons: A Level of Detail mod</li>
+              <li>Controlify (Controller support)</li>
         </ul>
       </details>
       <details>
@@ -122,4 +123,4 @@ data:
     </body>
     </html>
 binaryData:
-  kodloki-smp.zip: UEsDBBQAAAAIAPeMh12HhpAc5gEAAN0IAAANAAAAbWFuaWZlc3QuanNvbqVVwYrbMBC971cYn9OgmZFGUs97Ke1CoaWXsgcTK603GyvVOoVlyb9XlrNpliiUygQc/Ebz/EbzNHq5qap62/VuFZr1UL+vXiIQod8uPHW+j0ANS4Ql1IspsPXtJ9+0MRxj3xNWHZNSvGvHnN75tQ8/3LsxdYlsjulpyS502yY8x3VD2Lsjfkj/9/F5WCRNTd+t3dPw9XnnRsaTxjvf7prVpn6z6ttJLiS8b7Yp66NvH/2mq77cfZ4S3tQllmJCm/3w04cR3EwJE7zuHt3fMl+LjPr9g1sNH27Hz7FlsPRaXUpJASvjD/EUCO7XvguuPa/6sLhOTFZKNpe8IAClJVtMLJVSIkNsUKIRslwwC0k5XiJBrMr1okVSl7xaoQQFxbzaCkbONM4wyBn7SwxK20teRlR4tvH/y4tk8MxPZ3oNkuRyvSg16CtGU1hOjEwSRUaw4PhBKhcMWpsrvKh1uV5ptMlshDZKSll+klkIk/GDYtJmRt+kjc3JygWhdPk5jk3XKnPeQAgCNWeiASuTMzAaG2MzDGyEyQ0Iy0Rc7rM4JS1lJnvcCCTL5RMC2Fidm+2xo9pSuYNJAbLM8LIEmDHSWFvQ16ymyh2h4lFmyFstzrp/eDg+79M17eOlHro2XdVnLzeHP1BLAwQUAAAACAD3jIddS6UzuzkCAAASBQAADAAAAG1vZGxpc3QuaHRtbIVU23LaMBD9lX2rmIyFZa7pMJlJCG6hIWFKp+kMw4MAGVSMxcgiEP6hb33vL/YTurbxDTLNi73SnrPaPdpVZ+ffdHx5446+dzX3DJDMsmmN2kAYdRhl8CiUq/RSVCqdKuIjzlgt5G4D5PS3aZuyOnhKZ2BIyDmlr2UI4xVfCB0CiVcsod0Jw4H9n/0gzSo+0eUzLefVLCcgqWszT0iWTVmDZtl4MSwL5AqtpRFdpQUQgv5KGsdLPHP0WC2KEljBBXuoMP3AlQcgm9j05CGDWQ3qtKl9lSZCf3KdU8Mt1+tIU4b5OXUg57Xm0MEuNNAL1G65gr4RG9Rr0OtjiuyatpoYuN5+R+wBygx///z+BWRyBpoCqsMYtXP0Dy60+hDCUAZyw7dADtHGJlnl5Z3kdZq0ifKUiksjPCvtL2CYxdhH67eCYA2t8yC3260vxmsZAOGRGaKZExNVLWxMel3mDdUuFPBtL/galZpEsKtMmimU3A7F9ItdGbyIwCj9CiOtPImHIvOAs5A50v1o+1IL6tBGOZtn/hoaFWAgsk/NSx6Lb7HMxJ7cYqZ4Y70n9+nrp950kl7ZyZWJh4ZTIGrBDRJP/+h2mB03SNqKOfZehoYHBj4rLY8qCD/CLTyIF+GD8uAeJ1H6gK0NpEbr+AZYpzMBK6h68ewVhBfHY1fhDCyBFGybtug74/xFGR/vOcIkAHKxg01aKzapL2f90SOQ5H+haNSUtbKed9zHB2OG37f0t2mzqH8VX8N/UEsDBBQAAAAIAPeMh10AAAAAAgAAAAAAAAAPAAAAb3ZlcnJpZGVzLy5rZWVwAwBQSwECFAMUAAAACAD3jIddh4aQHOYBAADdCAAADQAAAAAAAAAAAAAAgAEAAAAAbWFuaWZlc3QuanNvblBLAQIUAxQAAAAIAPeMh11LpTO7OQIAABIFAAAMAAAAAAAAAAAAAACAARECAABtb2RsaXN0Lmh0bWxQSwECFAMUAAAACAD3jIddAAAAAAIAAAAAAAAADwAAAAAAAAAAAAAAgAF0BAAAb3ZlcnJpZGVzLy5rZWVwUEsFBgAAAAADAAMAsgAAAKMEAAAAAA==
+  kodloki-smp.zip: UEsDBBQAAAAIAOmQh12guoyq/wEAAI0JAAANAAAAbWFuaWZlc3QuanNvbqVWTW/bMAy991cEOWeB+CFK2rmXYSswYMMuQw9GrGxumihzkwFFkf8+WkmzFFEwTIEBGybF50fxkdbLzWg0XnarOOub+Wb8fvSiBjX9jv1Tl1ZqGMMUYQrjyd6xTO2n1LTqVt/3bBsdgrK/a4eYVUzz1P+I74bQKYo/hOcl675bNv2zrtv023iw7/LzXu+7SebUrLp5fNp8fV7HAfHI8S6162a2GL9Z9e1IF7J91Sxz1MfUPqZFN/py93kf8CYvmJq9tdlufqZ+MC72AXvzvHuMf9N8TVL5p4c423y4HT4nQSDQa3Y5JDsC64V4dPTx17brY3ua9W5yGZgCs/hzXDCAHChUA7O11hSAPTJ6w/WExTCVcIkMia3niwHJnuM6iwwWqnFdMIJSKJwX4Cv2lwSsC+e4gmjxZOP/FxfJ44meTvh6JJZ6vsgO3AWhWawHRiFGUyBsRD9I9YTBOX8BF52r58ve+cJGOG+Zub6TxRhf0IMVcv6KunHQ4hTpgrGuvo+16M4W+g2MIbDXTDQQ60sCRh/Ud4WAvfGlARGESOp1plMyUGGy60YgBamfEJ6s50LlPKuCTf1EA/HBlf4ZqhQXqL4zyAIKF3CFAa4YleICuEsStvVKszoiBMoS1hla3xuiEyYUetnx0Mv/+Mfp/T4fK5IeQvquzUeLk5eb3R9QSwMEFAAAAAgA6ZCHXdDsRitsAgAAkgUAAAwAAABtb2RsaXN0Lmh0bWyFVNuO2jAQ/ZV5qxHCxOG6FVqJ3YUWCruoVN1WiAcDDriEOHKc5fIPfet7f7Gf0ElCEi6r3Zdk7JkzPnNm7Fbo3rZcedsdfb/X3DFAMsuiFWoBYdRmlMGjUF2ll6JQaJUxPsKM1UKGGyDHv0WblFXBUToLhgScQ3paBjBe8YXQAZB4xRLYnTAc2NvogTSr+MQun2k5L2ecgKSuzTwBlSzKajRj48RhWaKu0Foaca+0AELQX0jzOIlnjp5Sg6IEJe8KPVRI3+vKHZBNbDpyl4WVatRuUquYEqG/uM6hgc/1OtKUIT+7CuSy1jy0HwYGOp4KlyvoGbFBvfqdHlJkN7RRx8TV5jti91Fm+Pf3z28gk4ugKaA6jFErj/7BhVYfAhhKT264D2QXbWySVV7eUV67Tusoz1lxaYZnpd0FDLMc22j9WhKsoXGZpO37rhivpQeER2aAZg5MVC3hYNKbc9xQhYGAb1vB16jUJAorZtJM4cxtU6R/OpXei/CM0nsYaeVIPBSRO7wLmSPdj7avtaA2rZ2zeeb7wCgPE5Ftal7jWNzFcyTOpI9MsWOdp+7T10+d6SRt2dGViYeGfQLUghsEHv9Rd5gVD0g6innsgwwM9wx8VloelBd8hDYMxItwQTnwgDdRuoCjDaRCq/gGlI5nAlZQduK7d0rYM1q50tnj2YntCg1B6PtKm0KUA5kUXRPEZFIRrqZ1KA4HxDtyCeTEtmiDvvMsfFHGxXmJYpIAcrWDw145HXZXznqjRyDJ/6oz0XBXzvtyx118eGb4fa2PFq1f9PGnMG1PmZXQSSEDOYukaFL7DRnK+Br/B1BLAwQUAAAACADpkIddAAAAAAIAAAAAAAAADwAAAG92ZXJyaWRlcy8ua2VlcAMAUEsBAhQDFAAAAAgA6ZCHXaC6jKr/AQAAjQkAAA0AAAAAAAAAAAAAAIABAAAAAG1hbmlmZXN0Lmpzb25QSwECFAMUAAAACADpkIdd0OxGK2wCAACSBQAADAAAAAAAAAAAAAAAgAEqAgAAbW9kbGlzdC5odG1sUEsBAhQDFAAAAAgA6ZCHXQAAAAACAAAAAAAAAA8AAAAAAAAAAAAAAIABwAQAAG92ZXJyaWRlcy8ua2VlcFBLBQYAAAAAAwADALIAAADvBAAAAAA=
