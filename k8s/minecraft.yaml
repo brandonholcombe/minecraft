@@ -73,21 +73,23 @@ spec:
           env:
             - name: EULA
               value: "TRUE"
-            # Install from our own pack zip (manifest only) via the CurseForge API.
+            # NeoForge + the pack's server-side mods by exact CurseForge file ID.
+            # Both values are generated into the minecraft-pack ConfigMap by
+            # pack/build_pack.py (client-only mods are left out there).
             - name: TYPE
-              value: AUTO_CURSEFORGE
-            - name: CF_MODPACK_ZIP
-              value: /pack/kodloki-smp.zip
+              value: NEOFORGE
+            - name: VERSION
+              value: "1.21.1"
+            - name: NEOFORGE_VERSION
+              valueFrom: {configMapKeyRef: {name: minecraft-pack, key: neoforge-version}}
+            - name: CURSEFORGE_FILES
+              valueFrom: {configMapKeyRef: {name: minecraft-pack, key: curseforge-files}}
             - name: CF_API_KEY
               valueFrom: {secretKeyRef: {name: minecraft-secrets, key: CF_API_KEY}}
-            # Client-only mods in the pack: Sodium, Iris, Mouse Tweaks,
-            # Inventory Profiles Next + libIPN, Distant Horizons.
-            - name: CF_EXCLUDE_MODS
-              value: "394468,455508,60089,495267,679177,508933"
-            # FPVCraft forbids third-party downloads, so its jar is copied here
-            # by hand (see README). The installer picks it up from this folder.
-            - name: CF_DOWNLOADS_REPO
-              value: /data/downloads
+            # FPVCraft forbids third-party downloads, so its jar is copied by
+            # hand into /data/extra-mods (see README); copied into mods/ on boot.
+            - name: COPY_MODS_SRC
+              value: /data/extra-mods
             - name: MEMORY
               value: "6G"
             - name: USE_AIKAR_FLAGS
@@ -115,7 +117,6 @@ spec:
               protocol: TCP
           volumeMounts:
             - {name: data, mountPath: /data}
-            - {name: pack, mountPath: /pack, readOnly: true}
           resources:
             requests:
               cpu: "1500m"
@@ -145,7 +146,7 @@ spec:
               valueFrom: {secretKeyRef: {name: minecraft-secrets, key: RCON_PASSWORD}}
             - {name: SRC_DIR, value: /data}
             - {name: DEST_DIR, value: /backups}
-            - {name: EXCLUDES, value: "*.jar,cache,logs,*.tmp,libraries,downloads,.curseforge-manifest.json"}
+            - {name: EXCLUDES, value: "*.jar,cache,logs,*.tmp,libraries,extra-mods,.curseforge-manifest.json"}
           volumeMounts:
             - {name: data, mountPath: /data, readOnly: true}
             - {name: backups, mountPath: /backups}
@@ -157,7 +158,5 @@ spec:
           persistentVolumeClaim: {claimName: minecraft-data}
         - name: backups
           persistentVolumeClaim: {claimName: minecraft-backups}
-        - name: pack
-          configMap: {name: minecraft-pack}
 # No Service: players reach the hostPort directly. DNS: mc.kodloki.io is an A
 # record on the games node IP; the how-to page is minecraft.kodloki.io.

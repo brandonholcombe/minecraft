@@ -21,7 +21,7 @@ address is **mc.kodloki.io** (default port 25565).
 
 1. Edit `MODS` in `pack/build_pack.py` (CurseForge project IDs; the search API
    is blocked for our key, so look IDs up on the mod's CurseForge page).
-   Client-only mods also go in `CF_EXCLUDE_MODS` in `k8s/minecraft.yaml`.
+   Client-only mods also go in `SERVER_SKIP` in the same file.
 2. Bump `VERSION`.
 3. `set -a; . ~/kodloki/.secrets/curseforge.env; set +a; python3 pack/build_pack.py`
 4. Commit and push (GitHub + gitea). ArgoCD updates the page and restarts the
@@ -31,10 +31,11 @@ address is **mc.kodloki.io** (default port 25565).
 
 FPVCraft's author disallows third-party downloads, so the CurseForge API gives
 no URL for it and the server can't fetch it. Its jar must sit in
-`/data/downloads/` on the data volume (the `fileName` in `pack/lock.json`). On
-a FPVCraft update, download the new file from its CurseForge page and copy it
-in: `kubectl -n minecraft cp <jar> <pod>:/data/downloads/ -c minecraft`, then
-rebuild the pack and push.
+`/data/extra-mods/` on the data volume (the server copies it into `mods/` on
+boot). On a FPVCraft update, download the new file from its CurseForge page,
+delete the old jar and copy the new one in:
+`kubectl -n minecraft cp <jar> <pod>:/data/extra-mods/ -c minecraft`, then
+rebuild the pack, push, and restart the server.
 
 ## Operations
 
