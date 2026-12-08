@@ -98,6 +98,10 @@ spec:
               valueFrom: {secretKeyRef: {name: minecraft-secrets, key: RCON_PASSWORD}}
             # server.properties
             - {name: MOTD, value: "Kodloki SMP"}
+            # Amplified world since 2026-12-07. The original normal world is
+            # kept untouched in /data/world; set LEVEL back to "world" to use it.
+            - {name: LEVEL, value: "world-amplified"}
+            - {name: LEVEL_TYPE, value: "minecraft:amplified"}
             - {name: MAX_PLAYERS, value: "10"}
             - {name: DIFFICULTY, value: "normal"}
             - {name: MODE, value: "survival"}
