@@ -147,6 +147,15 @@
       "distributable": true,
       "dependency": false
     },
+    "328085": {
+      "name": "Create",
+      "slug": "create",
+      "fileID": 7963363,
+      "fileName": "create-1.21.1-6.0.10.jar",
+      "display": "Create 6.0.10 for mc1.21.1",
+      "distributable": true,
+      "dependency": false
+    },
     "508933": {
       "name": "Distant Horizons: A Level of Detail mod",
       "slug": "distant-horizons",

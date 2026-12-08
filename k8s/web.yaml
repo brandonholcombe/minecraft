@@ -1,4 +1,4 @@
-# How-to page + modpack download at https://mc.kodloki.io. Both files come from
+# How-to page + modpack download at https://minecraft.kodloki.io. Both files come from
 # the generated minecraft-pack ConfigMap (pack/build_pack.py).
 apiVersion: apps/v1
 kind: Deployment
@@ -58,10 +58,10 @@ metadata:
 spec:
   ingressClassName: nginx
   tls:
-    - hosts: [mc.kodloki.io]
+    - hosts: [minecraft.kodloki.io]
       secretName: minecraft-web-tls
   rules:
-    - host: mc.kodloki.io
+    - host: minecraft.kodloki.io
       http:
         paths:
           - path: /

@@ -2,8 +2,8 @@
 
 Modded Minecraft: Java Edition 1.21.1 on NeoForge for up to 10 players, on the
 tow-c1 games node. Players install through the CurseForge app; instructions
-and the pack download live at **https://mc.kodloki.io**, and the same name is
-the server address (an SRV record points the game at the node).
+and the pack download live at **https://minecraft.kodloki.io**; the server
+address is **mc.kodloki.io** (default port 25565).
 
 ## Layout
 
@@ -13,7 +13,7 @@ the server address (an SRV record points the game at the node).
 | `pack/lock.json` | Pinned project/file IDs: the source of truth for what's in the pack |
 | `web/index.html` | How-to page template (`{{VERSION}}`, `{{MODLIST}}` filled in by the builder) |
 | `k8s/minecraft.yaml` | Namespace, PVCs, server Deployment (`itzg/minecraft-server`) + backup sidecar (`itzg/mc-backup`) |
-| `k8s/web.yaml` | nginx + Ingress for mc.kodloki.io |
+| `k8s/web.yaml` | nginx + Ingress for minecraft.kodloki.io |
 | `k8s/sealed-secret.yaml` | `minecraft-secrets`: CF_API_KEY, RCON_PASSWORD (`scripts/reseal.sh`) |
 | `k8s/argocd-application.yaml` | Applied once by hand; ArgoCD then syncs `k8s/` from GitHub |
 
@@ -25,7 +25,7 @@ the server address (an SRV record points the game at the node).
 2. Bump `VERSION`.
 3. `set -a; . ~/kodloki/.secrets/curseforge.env; set +a; python3 pack/build_pack.py`
 4. Commit and push (GitHub + gitea). ArgoCD updates the page and restarts the
-   server with the new pack. Tell players to re-import from mc.kodloki.io.
+   server with the new pack. Tell players to re-import from minecraft.kodloki.io.
 
 ## FPVCraft (manual server copy)
 
@@ -49,6 +49,7 @@ kubectl -n minecraft exec deploy/minecraft -c backup -- ls -lh /backups
 Backups: every 6 h (skipped while nobody is online), kept 7 days, on the
 `minecraft-backups` volume.
 
-DNS (Linode, kodloki.io): `mc` A → ingress LB 172.232.176.47 (web page);
-`mcnode` A → games node public IP; `_minecraft._tcp.mc` SRV → `mcnode:25565`.
-If the games node is ever replaced, update `mcnode` (and factorio/pal/potshot).
+DNS (Linode, kodloki.io): `minecraft` A → ingress LB 172.232.176.47 (page);
+`mc` A → games node public IP (game; Linode can't put an SRV record under a
+subdomain, so the two names are separate). If the games node is ever replaced,
+update `mc` (and factorio/pal/potshot).

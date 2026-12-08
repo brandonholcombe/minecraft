@@ -45,6 +45,7 @@ MODS = {
     495267: "Inventory Profiles Next",   # client only
     245755: "Waystones",
     316582: "Corpse",
+    328085: "Create",
     508933: "Distant Horizons",          # client only for now (server-side LOD gen is heavy)
 }
 

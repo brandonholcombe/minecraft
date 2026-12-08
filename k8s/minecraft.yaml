@@ -52,7 +52,7 @@ spec:
         kodloki.io/pack-version: "1.0.0"
     spec:
       # Same games node as factorio (g6-standard-6), so the hostPort binds the
-      # IP that mcnode.kodloki.io points at.
+      # IP that mc.kodloki.io points at.
       tolerations:
         - key: dedicated
           operator: Equal
@@ -159,6 +159,5 @@ spec:
           persistentVolumeClaim: {claimName: minecraft-backups}
         - name: pack
           configMap: {name: minecraft-pack}
-# No Service: players reach the hostPort directly. DNS: mc.kodloki.io has an
-# SRV record (_minecraft._tcp.mc -> mcnode.kodloki.io:25565) and mcnode is an
-# A record on the games node IP; mc.kodloki.io itself serves the how-to page.
+# No Service: players reach the hostPort directly. DNS: mc.kodloki.io is an A
+# record on the games node IP; the how-to page is minecraft.kodloki.io.
