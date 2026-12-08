@@ -98,10 +98,13 @@ spec:
               valueFrom: {secretKeyRef: {name: minecraft-secrets, key: RCON_PASSWORD}}
             # server.properties
             - {name: MOTD, value: "Kodloki SMP"}
-            # Amplified world since 2026-12-07. The original normal world is
-            # kept untouched in /data/world; set LEVEL back to "world" to use it.
-            - {name: LEVEL, value: "world-amplified"}
+            # Amplified world on seed 12906402 ("Picturesque Cherry Grove and
+            # Snowy Mountain Scenery", Beebom's Java 1.21 list). Earlier worlds
+            # are kept untouched: /data/world (normal) and /data/world-amplified
+            # (random seed -6859672253370344261). Set LEVEL to switch back.
+            - {name: LEVEL, value: "world-amp-12906402"}
             - {name: LEVEL_TYPE, value: "minecraft:amplified"}
+            - {name: LEVEL_SEED, value: "12906402"}
             - {name: MAX_PLAYERS, value: "10"}
             - {name: DIFFICULTY, value: "normal"}
             - {name: MODE, value: "survival"}
