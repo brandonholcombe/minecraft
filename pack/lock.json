@@ -1,0 +1,196 @@
+{
+  "version": "1.0.0",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.268",
+  "mods": {
+    "1696193": {
+      "name": "FPVCraft",
+      "slug": "fpvcraft",
+      "fileID": 9494922,
+      "fileName": "fpvcraft-0.3.0.jar",
+      "display": "FPVCraft 0.3.0 (1.21.1 NeoForge)",
+      "distributable": false,
+      "dependency": false
+    },
+    "394468": {
+      "name": "Sodium",
+      "slug": "sodium",
+      "fileID": 10124939,
+      "fileName": "sodium-neoforge-0.8.14-mc1.21.1.jar",
+      "display": "Sodium 0.8.14 for NeoForge 1.21.1",
+      "distributable": true,
+      "dependency": false
+    },
+    "455508": {
+      "name": "Iris Shaders",
+      "slug": "irisshaders",
+      "fileID": 8242804,
+      "fileName": "iris-neoforge-1.8.14-beta.1+mc1.21.1.jar",
+      "display": "Iris 1.8.14 Beta 1 for NeoForge 1.21.1",
+      "distributable": true,
+      "dependency": false
+    },
+    "360438": {
+      "name": "Lithium (Fabric/NeoForge)",
+      "slug": "lithium",
+      "fileID": 8330365,
+      "fileName": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+      "display": "Lithium mc1.21.1-0.15.4 for Neoforge",
+      "distributable": true,
+      "dependency": false
+    },
+    "429235": {
+      "name": "FerriteCore ((Neo)Forge)",
+      "slug": "ferritecore",
+      "fileID": 7524151,
+      "fileName": "ferritecore-7.0.3-neoforge.jar",
+      "display": "ferritecore-7.0.3-neoforge",
+      "distributable": true,
+      "dependency": false
+    },
+    "790626": {
+      "name": "ModernFix",
+      "slug": "modernfix",
+      "fileID": 9861439,
+      "fileName": "modernfix-neoforge-5.28.0-mc1.21.1.jar",
+      "display": "modernfix-neoforge-5.28.0+mc1.21.1.jar",
+      "distributable": true,
+      "dependency": false
+    },
+    "361579": {
+      "name": "spark",
+      "slug": "spark",
+      "fileID": 6225208,
+      "fileName": "spark-1.10.124-neoforge.jar",
+      "display": "1.10.124 (NeoForge 1.21.1)",
+      "distributable": true,
+      "dependency": false
+    },
+    "238222": {
+      "name": "Just Enough Items (JEI)",
+      "slug": "jei",
+      "fileID": 9882346,
+      "fileName": "jei-1.21.1-neoforge-19.76.1.484.jar",
+      "display": "19.76.1.484 for NeoForge 1.21.1",
+      "distributable": true,
+      "dependency": false
+    },
+    "324717": {
+      "name": "Jade \ud83d\udd0d",
+      "slug": "jade",
+      "fileID": 10124526,
+      "fileName": "Jade-1.21.1-NeoForge-15.11.0.jar",
+      "display": "[NeoForge 1.21.1] 15.11.0",
+      "distributable": true,
+      "dependency": false
+    },
+    "263420": {
+      "name": "Xaero's Minimap",
+      "slug": "xaeros-minimap",
+      "fileID": 9067173,
+      "fileName": "xaerominimap-neoforge-1.21.1-26.6.0.jar",
+      "display": "xaerominimap-neoforge-1.21.1-26.6.0.jar",
+      "distributable": true,
+      "dependency": false
+    },
+    "317780": {
+      "name": "Xaero's World Map",
+      "slug": "xaeros-world-map",
+      "fileID": 9067277,
+      "fileName": "xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
+      "display": "xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
+      "distributable": true,
+      "dependency": false
+    },
+    "248787": {
+      "name": "AppleSkin",
+      "slug": "appleskin",
+      "fileID": 7854442,
+      "fileName": "appleskin-neoforge-mc1.21-3.0.9.jar",
+      "display": "appleskin-neoforge-mc1.21-3.0.9.jar",
+      "distributable": true,
+      "dependency": false
+    },
+    "60089": {
+      "name": "Mouse Tweaks",
+      "slug": "mouse-tweaks",
+      "fileID": 5637846,
+      "fileName": "MouseTweaks-neoforge-mc1.21-2.26.1.jar",
+      "display": "[1.21+ NeoForge] Mouse Tweaks 2.26.1",
+      "distributable": true,
+      "dependency": false
+    },
+    "495267": {
+      "name": "Inventory Profiles Next",
+      "slug": "inventory-profiles-next",
+      "fileID": 7810574,
+      "fileName": "InventoryProfilesNext-neoforge-1.21.1-2.2.5.jar",
+      "display": "InventoryProfilesNext-neoforge-1.21.1-2.2.5.jar",
+      "distributable": true,
+      "dependency": false
+    },
+    "245755": {
+      "name": "Waystones",
+      "slug": "waystones",
+      "fileID": 10031522,
+      "fileName": "waystones-neoforge-1.21.1-21.1.48.jar",
+      "display": "waystones-neoforge-1.21.1-21.1.48.jar",
+      "distributable": true,
+      "dependency": false
+    },
+    "316582": {
+      "name": "Corpse",
+      "slug": "corpse",
+      "fileID": 9289316,
+      "fileName": "corpse-neoforge-1.21.1-1.1.22.jar",
+      "display": "[NEOFORGE][1.21.1] Corpse 1.21.1-1.1.22",
+      "distributable": true,
+      "dependency": false
+    },
+    "508933": {
+      "name": "Distant Horizons: A Level of Detail mod",
+      "slug": "distant-horizons",
+      "fileID": 10023969,
+      "fileName": "DistantHorizons-3.4.0-1.21.1-fabric-neoforge.jar",
+      "display": "3.4.0 - 1.21.1 neo/fabric",
+      "distributable": true,
+      "dependency": false
+    },
+    "1689768": {
+      "name": "MezzConfig",
+      "slug": "mezzconfig",
+      "fileID": 9527937,
+      "fileName": "mezz_config-1.21.1-neoforge-0.7.1-standalone.jar",
+      "display": "MezzConfig 0.7.1 for NeoForge 1.21.1",
+      "distributable": true,
+      "dependency": true
+    },
+    "351264": {
+      "name": "Kotlin for Forge",
+      "slug": "kotlin-for-forge",
+      "fileID": 9641139,
+      "fileName": "kotlinforforge-5.13.0-all.jar",
+      "display": "Kotlin for Forge 5.13.0",
+      "distributable": true,
+      "dependency": true
+    },
+    "679177": {
+      "name": "libIPN",
+      "slug": "libipn",
+      "fileID": 7810552,
+      "fileName": "libIPN-neoforge-1.21.1-6.6.3.jar",
+      "display": "libIPN-neoforge-1.21.1-6.6.3.jar",
+      "distributable": true,
+      "dependency": true
+    },
+    "531761": {
+      "name": "Balm",
+      "slug": "balm",
+      "fileID": 10032224,
+      "fileName": "balm-neoforge-1.21.1-21.0.68.jar",
+      "display": "balm-neoforge-1.21.1-21.0.68.jar",
+      "distributable": true,
+      "dependency": true
+    }
+  }
+}

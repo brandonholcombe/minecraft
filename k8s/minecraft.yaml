@@ -1,0 +1,164 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: minecraft
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: minecraft-data
+  namespace: minecraft
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: linode-block-storage-retain
+  resources:
+    requests:
+      storage: 20Gi          # world + mods + libraries; no server-side Distant Horizons LODs
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: minecraft-backups
+  namespace: minecraft
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: linode-block-storage-retain
+  resources:
+    requests:
+      storage: 20Gi
+---
+# minecraft-secrets (CF_API_KEY, RCON_PASSWORD) is a SealedSecret in
+# sealed-secret.yaml; reseal with scripts/reseal.sh.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: minecraft
+  namespace: minecraft
+  labels:
+    app: minecraft
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate           # RWO volume + hostPort: never two pods at once
+  selector:
+    matchLabels:
+      app: minecraft
+  template:
+    metadata:
+      labels:
+        app: minecraft
+      annotations:
+        # Bumped by pack/build_pack.py so a new pack version restarts the server.
+        kodloki.io/pack-version: "1.0.0"
+    spec:
+      # Same games node as factorio (g6-standard-6), so the hostPort binds the
+      # IP that mcnode.kodloki.io points at.
+      tolerations:
+        - key: dedicated
+          operator: Equal
+          value: terraria
+          effect: NoSchedule
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: node.kubernetes.io/instance-type
+                    operator: In
+                    values: ["g6-standard-6"]
+      terminationGracePeriodSeconds: 120   # let the world save on SIGTERM
+      containers:
+        - name: minecraft
+          image: itzg/minecraft-server:java21
+          env:
+            - name: EULA
+              value: "TRUE"
+            # Install from our own pack zip (manifest only) via the CurseForge API.
+            - name: TYPE
+              value: AUTO_CURSEFORGE
+            - name: CF_MODPACK_ZIP
+              value: /pack/kodloki-smp.zip
+            - name: CF_API_KEY
+              valueFrom: {secretKeyRef: {name: minecraft-secrets, key: CF_API_KEY}}
+            # Client-only mods in the pack: Sodium, Iris, Mouse Tweaks,
+            # Inventory Profiles Next + libIPN, Distant Horizons.
+            - name: CF_EXCLUDE_MODS
+              value: "394468,455508,60089,495267,679177,508933"
+            # FPVCraft forbids third-party downloads, so its jar is copied here
+            # by hand (see README). The installer picks it up from this folder.
+            - name: CF_DOWNLOADS_REPO
+              value: /data/downloads
+            - name: MEMORY
+              value: "6G"
+            - name: USE_AIKAR_FLAGS
+              value: "true"
+            - name: RCON_PASSWORD
+              valueFrom: {secretKeyRef: {name: minecraft-secrets, key: RCON_PASSWORD}}
+            # server.properties
+            - {name: MOTD, value: "Kodloki SMP"}
+            - {name: MAX_PLAYERS, value: "10"}
+            - {name: DIFFICULTY, value: "normal"}
+            - {name: MODE, value: "survival"}
+            - {name: VIEW_DISTANCE, value: "10"}
+            - {name: SIMULATION_DISTANCE, value: "8"}
+            - {name: SPAWN_PROTECTION, value: "0"}
+            - {name: ALLOW_FLIGHT, value: "TRUE"}       # drones/elytra shouldn't trip the anti-fly kick
+            - {name: ENABLE_WHITELIST, value: "TRUE"}
+            - {name: ENFORCE_WHITELIST, value: "TRUE"}
+            - {name: STOP_DURATION, value: "90"}
+          ports:
+            # Java Edition is TCP. hostPort puts it on the node's public IP at
+            # the standard port; no NodeBalancer needed.
+            - name: game
+              containerPort: 25565
+              hostPort: 25565
+              protocol: TCP
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: pack, mountPath: /pack, readOnly: true}
+          resources:
+            requests:
+              cpu: "1500m"
+              memory: "7Gi"
+            limits:
+              cpu: "4"
+              memory: "8Gi"
+          # First boot downloads NeoForge + every mod: allow up to ~20 min.
+          startupProbe:
+            exec: {command: [mc-health]}
+            periodSeconds: 20
+            failureThreshold: 60
+          livenessProbe:
+            exec: {command: [mc-health]}
+            periodSeconds: 30
+            failureThreshold: 6
+        # Backups: save-off/save-all over RCON, tar the world, prune after 7 days.
+        - name: backup
+          image: itzg/mc-backup:latest
+          env:
+            - {name: BACKUP_INTERVAL, value: "6h"}
+            - {name: INITIAL_DELAY, value: "10m"}
+            - {name: PRUNE_BACKUPS_DAYS, value: "7"}
+            - {name: PAUSE_IF_NO_PLAYERS, value: "true"}
+            - {name: RCON_HOST, value: "localhost"}
+            - name: RCON_PASSWORD
+              valueFrom: {secretKeyRef: {name: minecraft-secrets, key: RCON_PASSWORD}}
+            - {name: SRC_DIR, value: /data}
+            - {name: DEST_DIR, value: /backups}
+            - {name: EXCLUDES, value: "*.jar,cache,logs,*.tmp,libraries,downloads,.curseforge-manifest.json"}
+          volumeMounts:
+            - {name: data, mountPath: /data, readOnly: true}
+            - {name: backups, mountPath: /backups}
+          resources:
+            requests: {cpu: "10m", memory: "64Mi"}
+            limits: {memory: "512Mi"}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: minecraft-data}
+        - name: backups
+          persistentVolumeClaim: {claimName: minecraft-backups}
+        - name: pack
+          configMap: {name: minecraft-pack}
+# No Service: players reach the hostPort directly. DNS: mc.kodloki.io has an
+# SRV record (_minecraft._tcp.mc -> mcnode.kodloki.io:25565) and mcnode is an
+# A record on the games node IP; mc.kodloki.io itself serves the how-to page.

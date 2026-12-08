@@ -1,0 +1,54 @@
+# Kodloki SMP (Minecraft)
+
+Modded Minecraft: Java Edition 1.21.1 on NeoForge for up to 10 players, on the
+tow-c1 games node. Players install through the CurseForge app; instructions
+and the pack download live at **https://mc.kodloki.io**, and the same name is
+the server address (an SRV record points the game at the node).
+
+## Layout
+
+| Path | What |
+|---|---|
+| `pack/build_pack.py` | Resolves mods + required deps from the CurseForge API, writes `pack/lock.json`, the pack zip and `k8s/pack-configmap.yaml` |
+| `pack/lock.json` | Pinned project/file IDs: the source of truth for what's in the pack |
+| `web/index.html` | How-to page template (`{{VERSION}}`, `{{MODLIST}}` filled in by the builder) |
+| `k8s/minecraft.yaml` | Namespace, PVCs, server Deployment (`itzg/minecraft-server`) + backup sidecar (`itzg/mc-backup`) |
+| `k8s/web.yaml` | nginx + Ingress for mc.kodloki.io |
+| `k8s/sealed-secret.yaml` | `minecraft-secrets`: CF_API_KEY, RCON_PASSWORD (`scripts/reseal.sh`) |
+| `k8s/argocd-application.yaml` | Applied once by hand; ArgoCD then syncs `k8s/` from GitHub |
+
+## Changing the mod list
+
+1. Edit `MODS` in `pack/build_pack.py` (CurseForge project IDs; the search API
+   is blocked for our key, so look IDs up on the mod's CurseForge page).
+   Client-only mods also go in `CF_EXCLUDE_MODS` in `k8s/minecraft.yaml`.
+2. Bump `VERSION`.
+3. `set -a; . ~/kodloki/.secrets/curseforge.env; set +a; python3 pack/build_pack.py`
+4. Commit and push (GitHub + gitea). ArgoCD updates the page and restarts the
+   server with the new pack. Tell players to re-import from mc.kodloki.io.
+
+## FPVCraft (manual server copy)
+
+FPVCraft's author disallows third-party downloads, so the CurseForge API gives
+no URL for it and the server can't fetch it. Its jar must sit in
+`/data/downloads/` on the data volume (the `fileName` in `pack/lock.json`). On
+a FPVCraft update, download the new file from its CurseForge page and copy it
+in: `kubectl -n minecraft cp <jar> <pod>:/data/downloads/ -c minecraft`, then
+rebuild the pack and push.
+
+## Operations
+
+```bash
+export KUBECONFIG=~/.kube/linode-config
+kubectl -n minecraft exec deploy/minecraft -c minecraft -- rcon-cli whitelist add <name>
+kubectl -n minecraft exec deploy/minecraft -c minecraft -- rcon-cli op <name>
+kubectl -n minecraft logs deploy/minecraft -c minecraft -f
+kubectl -n minecraft exec deploy/minecraft -c backup -- ls -lh /backups
+```
+
+Backups: every 6 h (skipped while nobody is online), kept 7 days, on the
+`minecraft-backups` volume.
+
+DNS (Linode, kodloki.io): `mc` A → ingress LB 172.232.176.47 (web page);
+`mcnode` A → games node public IP; `_minecraft._tcp.mc` SRV → `mcnode:25565`.
+If the games node is ever replaced, update `mcnode` (and factorio/pal/potshot).
